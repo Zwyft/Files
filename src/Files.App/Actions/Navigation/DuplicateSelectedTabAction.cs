@@ -34,6 +34,12 @@ namespace Files.App.Actions
 			var selectedTabItem = context.SelectedTabItem ?? throw new InvalidOperationException("A selected tab is required to duplicate a tab.");
 			var arguments = selectedTabItem.NavigationParameter;
 
+			if (arguments?.InitialPageType == typeof(Files.App.Views.FreeDownloadManagerTabPage))
+			{
+				await NavigationHelpers.OpenFreeDownloadManagerTabAsync();
+				return;
+			}
+
 			if (arguments is null)
 			{
 				await NavigationHelpers.AddNewTabByPathAsync(typeof(ShellPanesPage), "Home", true);

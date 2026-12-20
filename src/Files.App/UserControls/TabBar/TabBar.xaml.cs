@@ -18,6 +18,11 @@ namespace Files.App.UserControls.TabBar
 		// Dependency injections
 
 		private readonly ICommandManager Commands = Ioc.Default.GetRequiredService<ICommandManager>();
+
+		private async void OpenFreeDownloadManagerTab_Click(object sender, RoutedEventArgs e)
+		{
+			await Files.App.Helpers.NavigationHelpers.OpenFreeDownloadManagerTabAsync();
+		}
 		private readonly IAppearanceSettingsService AppearanceSettingsService = Ioc.Default.GetRequiredService<IAppearanceSettingsService>();
 		private readonly IGeneralSettingsService GeneralSettingsService = Ioc.Default.GetRequiredService<IGeneralSettingsService>();
 		private readonly IWindowContext WindowContext = Ioc.Default.GetRequiredService<IWindowContext>();
@@ -184,6 +189,7 @@ namespace Files.App.UserControls.TabBar
 				return;
 
 			args.Data.Properties.Add(TabPathIdentifier, tabViewItemArgs.Serialize());
+			args.Data.Properties.Add(TabSourceProcessIdentifier, Environment.ProcessId.ToString());
 			args.Data.RequestedOperation = DataPackageOperation.Move;
 
 			// Get cursor position & time to track how far the tab was dragged.
@@ -266,6 +272,13 @@ namespace Files.App.UserControls.TabBar
 				return;
 			}
 
+			// Keep the embedded Free Download Manager tab in its current window when it is dropped on another window.
+			if (tabViewItemArgs.InitialPageType == typeof(Files.App.Views.FreeDownloadManagerTabPage) &&
+				e.DataView.Properties.TryGetValue(TabSourceProcessIdentifier, out var sourceProcess) &&
+				sourceProcess is string sourceProcessId &&
+				!string.Equals(sourceProcessId, Environment.ProcessId.ToString(), StringComparison.Ordinal))
+				return;
+
 			ApplicationData.Current.LocalSettings.Values[TabDropHandledIdentifier] = true;
 			await NavigationHelpers.AddNewTabByParamAsync(tabViewItemArgs.InitialPageType, tabViewItemArgs.NavigationParameter, index);
 		}
@@ -309,13 +322,18 @@ namespace Files.App.UserControls.TabBar
 				return;
 
 			var selectedTabViewItemIndex = sender.SelectedIndex;
+			var fdmPage = tabItem.ContentFrame?.Content as Files.App.Views.FreeDownloadManagerTabPage;
 
 			Items.Remove(tabItem);
+
+			// Release the embedded FDM window first so the new window attaches to the same FDM process.
+			fdmPage?.ReleaseForNewWindow();
 			if (!await NavigationHelpers.OpenTabInNewWindowAsync(tabViewItemArgs.Serialize(), droppedPoint.X, droppedPoint.Y))
 			{
 				// Other tabs can close while the new window opens, so the remembered positions may no longer exist
 				Items.Insert(Math.Clamp(indexOfTabViewItem, 0, Items.Count), tabItem);
 				sender.SelectedIndex = Math.Clamp(selectedTabViewItemIndex, 0, Items.Count - 1);
+				fdmPage?.RestoreAfterFailedMove();
 			}
 			else
 				// Dispose tab arguments

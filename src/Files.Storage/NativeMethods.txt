@@ -136,6 +136,9 @@ FindWindow
 FindWindowEx
 SendMessage
 IsWindowVisible
+SetParent
+IsWindow
+GetWindowRect
 COPYDATASTRUCT
 WINDOW_LONG_PTR_INDEX
 CallWindowProc

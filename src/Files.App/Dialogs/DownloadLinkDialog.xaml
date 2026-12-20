@@ -1,0 +1,50 @@
+<!--  Copyright (c) Files Community. Licensed under the MIT License.  -->
+<ContentDialog
+	x:Class="Files.App.Dialogs.DownloadLinkDialog"
+	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:converters="using:CommunityToolkit.WinUI.Converters"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:helpers="using:Files.App.Helpers"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	CloseButtonText="{helpers:ResourceString Name=Cancel}"
+	DefaultButton="Primary"
+	HighContrastAdjustment="None"
+	IsPrimaryButtonEnabled="{x:Bind ViewModel.CanDownload, Mode=OneWay}"
+	PrimaryButtonText="{helpers:ResourceString Name=Download}"
+	RequestedTheme="{x:Bind RootAppElement.RequestedTheme, Mode=OneWay}"
+	Style="{StaticResource DefaultContentDialogStyle}"
+	Title="{helpers:ResourceString Name=DownloadLinkDialogTitle}"
+	mc:Ignorable="d">
+
+	<ContentDialog.Resources>
+		<converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+	</ContentDialog.Resources>
+
+	<StackPanel Width="420" Spacing="8">
+		<TextBlock
+			Text="{helpers:ResourceString Name=DownloadLinkDialogDescription}"
+			TextWrapping="Wrap" />
+
+		<TextBox
+			x:Name="LinksTextBox"
+			AcceptsReturn="True"
+			AutomationProperties.Name="{helpers:ResourceString Name=DownloadLinkDialogLinksLabel}"
+			Header="{helpers:ResourceString Name=DownloadLinkDialogLinksLabel}"
+			IsSpellCheckEnabled="False"
+			MaxHeight="220"
+			MinHeight="140"
+			PlaceholderText="{helpers:ResourceString Name=DownloadLinkDialogPlaceholder}"
+			ScrollViewer.VerticalScrollBarVisibility="Auto"
+			Text="{x:Bind ViewModel.LinksText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+			TextWrapping="Wrap" />
+
+		<TextBlock
+			Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+			Style="{StaticResource CaptionTextBlockStyle}"
+			Text="{helpers:ResourceString Name=DownloadLinkInvalid}"
+			TextWrapping="Wrap"
+			Visibility="{x:Bind ViewModel.HasInvalidLinks, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+	</StackPanel>
+
+</ContentDialog>

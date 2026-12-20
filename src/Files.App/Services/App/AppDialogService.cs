@@ -29,6 +29,7 @@ namespace Files.App.Services
 				{ typeof(BulkRenameDialogViewModel), () => new BulkRenameDialog() },
 				{ typeof(CloneRepoDialogViewModel), () => new CloneRepoDialog() },
 				{ typeof(CompressSkippedItemsDialogViewModel), () => new CompressSkippedItemsDialog() },
+				{ typeof(DownloadLinkDialogViewModel), () => new DownloadLinkDialog() },
 			}.ToFrozenDictionary();
 		}
 

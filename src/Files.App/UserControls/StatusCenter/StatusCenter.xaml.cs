@@ -24,6 +24,11 @@ namespace Files.App.UserControls.StatusCenter
 			ViewModel.RemoveAllCompletedItems();
 		}
 
+		private async void OpenFreeDownloadManagerTabButton_Click(object sender, RoutedEventArgs e)
+		{
+			await Files.App.Helpers.NavigationHelpers.OpenFreeDownloadManagerTabAsync();
+		}
+
 		[DynamicWindowsRuntimeCast(typeof(Button))]
 		private void CloseItemButton_Click(object sender, RoutedEventArgs e)
 		{

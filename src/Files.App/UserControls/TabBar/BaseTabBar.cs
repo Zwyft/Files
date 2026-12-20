@@ -23,6 +23,8 @@ namespace Files.App.UserControls.TabBar
 
 		public const string TabPathIdentifier = "FilesTabViewItemPath";
 
+		public const string TabSourceProcessIdentifier = "FilesTabViewItemSourceProcess";
+
 		// RecentlyClosedTabs is shared between all multitasking controls
 		public static Stack<TabBarItemParameter[]> RecentlyClosedTabs { get; private set; } = new();
 

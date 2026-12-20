@@ -15,6 +15,7 @@ using Windows.ApplicationModel.Activation;
 using Windows.Storage;
 using Windows.Win32.Foundation;
 using WinRT;
+using Files.App.Utils.Shell;
 using IO = System.IO;
 
 namespace Files.App
@@ -106,9 +107,28 @@ namespace Files.App
 			if (rootFrame is null)
 				return;
 
+			FreeDownloadManagerMagnetService.EnsureRestoreWatcher();
+
 			switch (activatedEventArgs)
 			{
 				case ILaunchActivatedEventArgs launchArgs:
+					var launchMagnet = FreeDownloadManagerMagnetService.TryGetMagnetUriFromArguments(launchArgs.Arguments);
+					if (launchMagnet is not null)
+					{
+						var navigated = false;
+						if (rootFrame.Content is not MainPage)
+						{
+							rootFrame.Navigate(typeof(MainPage), null, new SuppressNavigationTransitionInfo());
+							navigated = true;
+						}
+						Win32Helper.BringToForegroundEx(new(WindowHandle));
+						_ = EnsureContentHasKeyboardFocusAsync();
+						if (navigated)
+							await Task.Delay(250);
+						await FreeDownloadManagerMagnetService.HandleMagnetAsync(launchMagnet);
+						break;
+					}
+
 					if (launchArgs.Arguments is not null &&
 						(CommandLineParser.SplitArguments(launchArgs.Arguments, true)[0].EndsWith($"files-dev.exe", StringComparison.OrdinalIgnoreCase)
 						|| CommandLineParser.SplitArguments(launchArgs.Arguments, true)[0].EndsWith($"files-dev", StringComparison.OrdinalIgnoreCase)
@@ -141,6 +161,22 @@ namespace Files.App
 					break;
 
 				case IProtocolActivatedEventArgs eventArgs:
+					if (eventArgs.Uri.Scheme.Equals("magnet", StringComparison.OrdinalIgnoreCase))
+					{
+						var navigated = false;
+						if (rootFrame.Content is not MainPage)
+						{
+							rootFrame.Navigate(typeof(MainPage), null, new SuppressNavigationTransitionInfo());
+							navigated = true;
+						}
+						Win32Helper.BringToForegroundEx(new(WindowHandle));
+						_ = EnsureContentHasKeyboardFocusAsync();
+						if (navigated)
+							await Task.Delay(250);
+						await FreeDownloadManagerMagnetService.HandleMagnetAsync(eventArgs.Uri.OriginalString);
+						break;
+					}
+
 					if (eventArgs.Uri.AbsoluteUri == "files-dev:")
 					{
 						rootFrame.Navigate(typeof(MainPage), null, new SuppressNavigationTransitionInfo());

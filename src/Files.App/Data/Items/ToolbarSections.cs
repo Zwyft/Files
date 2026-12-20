@@ -11,12 +11,14 @@ namespace Files.App.Data.Items
 		public const string AlwaysVisibleContextId = "AlwaysVisible";
 		public const string ArchiveFilesContextId = "ArchiveFiles";
 		public const string BatchFilesContextId = "BatchFiles";
+		public const string TorrentFilesContextId = "TorrentFiles";
 		public const string PowerShellFilesContextId = "PowerShellFiles";
 		public const string ImageFilesContextId = "ImageFiles";
 		public const string MediaFilesContextId = "MediaFiles";
 		public const string FontFilesContextId = "FontFiles";
 		public const string DriverFilesContextId = "DriverFiles";
 		public const string CertificateFilesContextId = "CertificateFiles";
+		public const string FreeDownloadManagerContextId = "FreeDownloadManager";
 		public const string RecycleBinContextId = "RecycleBin";
 		public const string OtherContextsContextId = "OtherContexts";
 
@@ -37,6 +39,7 @@ namespace Files.App.Data.Items
 				],
 				[ArchiveFilesContextId] = [new(commandGroup: nameof(CommandGroups.Extract), showLabel: true)],
 				[BatchFilesContextId] = [new(commandCode: nameof(CommandCodes.EditInNotepad), showLabel: true)],
+				[TorrentFilesContextId] = [new(commandCode: nameof(CommandCodes.DownloadWithFreeDownloadManager), showLabel: true)],
 				[PowerShellFilesContextId] = [new(commandCode: nameof(CommandCodes.RunWithPowershell), showLabel: true)],
 				[ImageFilesContextId] =
 				[
@@ -48,6 +51,11 @@ namespace Files.App.Data.Items
 				[FontFilesContextId] = [new(commandCode: nameof(CommandCodes.InstallFont), showLabel: true)],
 				[DriverFilesContextId] = [new(commandCode: nameof(CommandCodes.InstallInfDriver), showLabel: true)],
 				[CertificateFilesContextId] = [new(commandCode: nameof(CommandCodes.InstallCertificate), showLabel: true)],
+				[FreeDownloadManagerContextId] =
+				[
+					new(commandCode: nameof(CommandCodes.DownloadLink)),
+					new(commandCode: nameof(CommandCodes.OpenFreeDownloadManager), showLabel: true),
+				],
 				[RecycleBinContextId] =
 				[
 					new(commandCode: nameof(CommandCodes.EmptyRecycleBin), showLabel: true),

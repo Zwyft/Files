@@ -11,6 +11,7 @@ namespace Files.App.Data.Enums
 		FoldersPage,
 		ActionsPage,
 		TagsPage,
+		FreeDownloadManagerPage,
 		DevToolsPage,
 		AdvancedPage,
 		AboutPage,

@@ -240,6 +240,14 @@ namespace Files.App.Data.Factories
 					ShowItem = !itemsSelected,
 					ShowInFtpPage = true
 				},
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.DownloadLink)
+				{
+					IsVisible = !itemsSelected && Commands.DownloadLink.IsExecutable,
+				}.Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.OpenFreeDownloadManager)
+				{
+					IsVisible = !itemsSelected && Commands.OpenFreeDownloadManager.IsExecutable,
+				}.Build(),
 				new ContextMenuFlyoutItemViewModelBuilder(Commands.EmptyRecycleBin)
 				{
 					IsVisible = currentInstanceViewModel.IsPageTypeRecycleBin && !itemsSelected,
@@ -510,6 +518,7 @@ namespace Files.App.Data.Factories
 					IsEnabled = false
 				},
 				new ContextMenuFlyoutItemViewModelBuilder(Commands.EditInNotepad).Build(),
+				new ContextMenuFlyoutItemViewModelBuilder(Commands.DownloadWithFreeDownloadManager).Build(),
 				new ContextMenuFlyoutItemViewModel()
 				{
 					ItemType = ContextMenuFlyoutItemType.Separator,

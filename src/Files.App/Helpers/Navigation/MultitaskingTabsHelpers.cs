@@ -51,9 +51,14 @@ namespace Files.App.Helpers
 			if (index < 0)
 				return Task.CompletedTask;
 
-			TabBarItemParameter? tabItemArguments = MainPageViewModel.AppInstances[index].NavigationParameter;
+			var tabItem = MainPageViewModel.AppInstances[index];
+			TabBarItemParameter? tabItemArguments = tabItem.NavigationParameter;
 
-			multitaskingControl?.CloseTab(MainPageViewModel.AppInstances[index]);
+			// Release the embedded FDM window first so the new window attaches to the same FDM process.
+			if (tabItem.ContentFrame?.Content is Files.App.Views.FreeDownloadManagerTabPage fdmPage)
+				fdmPage.ReleaseForNewWindow();
+
+			multitaskingControl?.CloseTab(tabItem);
 
 			return tabItemArguments is not null
 				? NavigationHelpers.OpenTabInNewWindowAsync(tabItemArguments.Serialize())

@@ -139,6 +139,8 @@ namespace Files.App.Data.Items
 			FontFilesContextId => Strings.FontFiles.GetLocalizedResource(),
 			DriverFilesContextId => Strings.DriverFiles.GetLocalizedResource(),
 			CertificateFilesContextId => Strings.CertificateFiles.GetLocalizedResource(),
+			TorrentFilesContextId => Strings.TorrentFiles.GetLocalizedResource(),
+			FreeDownloadManagerContextId => Strings.FreeDownloadManager.GetLocalizedResource(),
 			RecycleBinContextId => Strings.RecycleBin.GetLocalizedResource(),
 			_ => Strings.OtherContexts.GetLocalizedResource(),
 		};
@@ -175,6 +177,8 @@ namespace Files.App.Data.Items
 				or CommandCodes.DecompressArchiveToChildFolder => ArchiveFilesContextId,
 			CommandCodes.RunWithPowershell => PowerShellFilesContextId,
 			CommandCodes.EditInNotepad => BatchFilesContextId,
+			CommandCodes.DownloadWithFreeDownloadManager => TorrentFilesContextId,
+			CommandCodes.DownloadLink or CommandCodes.OpenFreeDownloadManager => FreeDownloadManagerContextId,
 			CommandCodes.SetAsWallpaperBackground or CommandCodes.SetAsLockscreenBackground or CommandCodes.SetAsAppBackground
 				or CommandCodes.SetAsSlideshowBackground or CommandCodes.RotateLeft or CommandCodes.RotateRight => ImageFilesContextId,
 			CommandCodes.PlayAll => MediaFilesContextId,

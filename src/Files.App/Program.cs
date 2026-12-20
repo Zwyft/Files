@@ -73,6 +73,17 @@ namespace Files.App
 
 			var commandLineArgs = GetCommandLineArgs(activatedArgs);
 
+			var isMagnetActivation = (activatedArgs.Data is IProtocolActivatedEventArgs magnetProtocolArgs && magnetProtocolArgs.Uri.Scheme.Equals("magnet", StringComparison.OrdinalIgnoreCase))
+				|| Files.App.Utils.Shell.FreeDownloadManagerMagnetService.TryGetMagnetUriFromArguments(commandLineArgs) is not null;
+
+			if (isMagnetActivation)
+			{
+				if (TryRedirectActivationToExistingInstance(activatedArgs))
+					return;
+
+				commandLineArgs = null;
+			}
+
 			if (commandLineArgs is not null)
 			{
 				var parsedCommands = CommandLineParser.ParseUntrustedCommands(commandLineArgs);

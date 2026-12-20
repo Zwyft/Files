@@ -4894,4 +4894,352 @@
   <data name="YearCreated" xml:space="preserve">
     <value>Year created</value>
   </data>
+  <data name="DownloadLink" xml:space="preserve">
+    <value>Download link</value>
+  </data>
+  <data name="DownloadLinkDescription" xml:space="preserve">
+    <value>Send links to Free Download Manager.</value>
+  </data>
+  <data name="DownloadWithFreeDownloadManager" xml:space="preserve">
+    <value>Download with Free Download Manager</value>
+  </data>
+  <data name="DownloadWithFreeDownloadManagerDescription" xml:space="preserve">
+    <value>Open the selected torrent files in Free Download Manager.</value>
+  </data>
+  <data name="OpenFreeDownloadManager" xml:space="preserve">
+    <value>Open Free Download Manager</value>
+  </data>
+  <data name="OpenFreeDownloadManagerDescription" xml:space="preserve">
+    <value>Open Free Download Manager to see your downloads and change its settings.</value>
+  </data>
+  <data name="DownloadLinkDialogTitle" xml:space="preserve">
+    <value>Download link</value>
+  </data>
+  <data name="DownloadLinkDialogDescription" xml:space="preserve">
+    <value>Paste one link per line. Links can start with http://, https://, ftp://, or magnet:.</value>
+  </data>
+  <data name="DownloadLinkDialogLinksLabel" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="DownloadLinkDialogPlaceholder" xml:space="preserve">
+    <value>https://example.com/file.zip</value>
+  </data>
+  <data name="DownloadLinkInvalid" xml:space="preserve">
+    <value>Each line must be a valid link that starts with http://, https://, ftp://, or magnet:.</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="FreeDownloadManager" xml:space="preserve">
+    <value>Free Download Manager</value>
+  </data>
+  <data name="TorrentFiles" xml:space="preserve">
+    <value>Torrent files</value>
+  </data>
+  <data name="FreeDownloadManagerLaunchFailedTitle" xml:space="preserve">
+    <value>Could not start Free Download Manager</value>
+  </data>
+  <data name="FreeDownloadManagerLaunchFailedMessage" xml:space="preserve">
+    <value>Check that Free Download Manager is installed correctly, then try again.</value>
+  </data>
+  <data name="DownloadFreeDownloadManager" xml:space="preserve">
+    <value>Download Free Download Manager</value>
+  </data>
+  <data name="FdmSettingsAutoRetry" xml:space="preserve">
+    <value>Automatically retry failed downloads</value>
+  </data>
+  <data name="FdmSettingsBrowse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="FdmSettingsCheckForUpdates" xml:space="preserve">
+    <value>Check for updates automatically</value>
+  </data>
+  <data name="FdmSettingsCurrentDownloadFolder" xml:space="preserve">
+    <value>Current download folder</value>
+  </data>
+  <data name="FdmSettingsDatabaseMissingMessage" xml:space="preserve">
+    <value>Open Free Download Manager once, close it, then select Reload.</value>
+  </data>
+  <data name="FdmSettingsDatabaseMissingTitle" xml:space="preserve">
+    <value>Free Download Manager settings not found</value>
+  </data>
+  <data name="FdmSettingsDownloadBehavior" xml:space="preserve">
+    <value>Download behavior</value>
+  </data>
+  <data name="FdmSettingsDownloadFolder" xml:space="preserve">
+    <value>Download folder</value>
+  </data>
+  <data name="FdmSettingsDownloadSpeedLimit" xml:space="preserve">
+    <value>Download speed limit (KB/s)</value>
+  </data>
+  <data name="FdmSettingsDoNotDownloadWebPages" xml:space="preserve">
+    <value>Do not download web pages</value>
+  </data>
+  <data name="FdmSettingsFixedFolder" xml:space="preserve">
+    <value>Fixed download folder</value>
+  </data>
+  <data name="FdmSettingsFixedFolderDescription" xml:space="preserve">
+    <value>New downloads go here when Fixed folder is selected.</value>
+  </data>
+  <data name="FdmSettingsFixedFolderPlaceholder" xml:space="preserve">
+    <value>C:\Users\name\Downloads\…</value>
+  </data>
+  <data name="FdmSettingsFolderMode" xml:space="preserve">
+    <value>Folder selection</value>
+  </data>
+  <data name="FdmSettingsFolderModeAutomatic" xml:space="preserve">
+    <value>Automatic (Windows Downloads folder)</value>
+  </data>
+  <data name="FdmSettingsFolderModeDescription" xml:space="preserve">
+    <value>Choose how Free Download Manager picks the download folder.</value>
+  </data>
+  <data name="FdmSettingsFolderModeFixed" xml:space="preserve">
+    <value>Fixed folder</value>
+  </data>
+  <data name="FdmSettingsFolderNotFound" xml:space="preserve">
+    <value>This folder does not exist. Select Browse and pick an existing folder.</value>
+  </data>
+  <data name="FdmSettingsFolderNotFullPath" xml:space="preserve">
+    <value>Enter a full path, such as C:\Downloads.</value>
+  </data>
+  <data name="FdmSettingsFolderRequired" xml:space="preserve">
+    <value>Enter a folder path, or select Browse.</value>
+  </data>
+  <data name="FdmSettingsInstallUpdates" xml:space="preserve">
+    <value>Install updates automatically</value>
+  </data>
+  <data name="FdmSettingsLoadFailedMessage" xml:space="preserve">
+    <value>Close Free Download Manager, then select Reload. If the problem continues, check the Free Download Manager data folder.</value>
+  </data>
+  <data name="FdmSettingsLoadFailedTitle" xml:space="preserve">
+    <value>Could not read Free Download Manager settings</value>
+  </data>
+  <data name="FdmSettingsMarkDownloadedFiles" xml:space="preserve">
+    <value>Mark downloaded files</value>
+  </data>
+  <data name="FdmSettingsMaxConnections" xml:space="preserve">
+    <value>Maximum number of connections</value>
+  </data>
+  <data name="FdmSettingsMaxConnectionsPerServer" xml:space="preserve">
+    <value>Maximum number of connections per server</value>
+  </data>
+  <data name="FdmSettingsMaxSimultaneousDownloads" xml:space="preserve">
+    <value>Maximum number of simultaneous downloads</value>
+  </data>
+  <data name="FdmSettingsMaxUploadRatio" xml:space="preserve">
+    <value>Stop seeding at ratio</value>
+  </data>
+  <data name="FdmSettingsMaxUploadRatioDescription" xml:space="preserve">
+    <value>Enter 0 for no limit.</value>
+  </data>
+  <data name="FdmSettingsNotInstalledMessage" xml:space="preserve">
+    <value>Install Free Download Manager to view and change its settings.</value>
+  </data>
+  <data name="FdmSettingsNotInstalledTitle" xml:space="preserve">
+    <value>Free Download Manager is not installed</value>
+  </data>
+  <data name="FdmSettingsReload" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+  <data name="FdmSettingsRemoveCompletedAfter" xml:space="preserve">
+    <value>Remove completed downloads after (days)</value>
+  </data>
+  <data name="FdmSettingsRemoveCompletedAfterDescription" xml:space="preserve">
+    <value>Enter 0 to remove them immediately, or the number of days to keep them.</value>
+  </data>
+  <data name="FdmSettingsRemoveCompletedDownloads" xml:space="preserve">
+    <value>Automatically remove completed downloads from the download list</value>
+  </data>
+  <data name="FdmSettingsRemoveDeletedFiles" xml:space="preserve">
+    <value>Automatically remove deleted files from the download list</value>
+  </data>
+  <data name="FdmSettingsRunningMessage" xml:space="preserve">
+    <value>Quit Free Download Manager (including from the notification area) to change its settings. You can still see the current values.</value>
+  </data>
+  <data name="FdmSettingsRunningTitle" xml:space="preserve">
+    <value>Free Download Manager is running</value>
+  </data>
+  <data name="FdmSettingsSave" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="FdmSettingsSaveFailedMessage" xml:space="preserve">
+    <value>Close Free Download Manager, then try again. If the problem continues, check that the Free Download Manager data folder is writable.</value>
+  </data>
+  <data name="FdmSettingsSaveFailedTitle" xml:space="preserve">
+    <value>Could not save Free Download Manager settings</value>
+  </data>
+  <data name="FdmSettingsSavedMessage" xml:space="preserve">
+    <value>Free Download Manager uses these values the next time it starts.</value>
+  </data>
+  <data name="FdmSettingsSavedTitle" xml:space="preserve">
+    <value>Settings saved</value>
+  </data>
+  <data name="FdmSettingsSpeedLimitDescription" xml:space="preserve">
+    <value>Enter the limit in KB/s. Enter 0 for no limit.</value>
+  </data>
+  <data name="FdmSettingsSuggestByFileType" xml:space="preserve">
+    <value>Suggest folders based on file type</value>
+  </data>
+  <data name="FdmSettingsSuggestByFileTypeDescription" xml:space="preserve">
+    <value>Free Download Manager suggests a folder for each file type in automatic mode.</value>
+  </data>
+  <data name="FdmSettingsSuggestBySourceUrl" xml:space="preserve">
+    <value>Suggest folders based on download URL</value>
+  </data>
+  <data name="FdmSettingsSuggestBySourceUrlDescription" xml:space="preserve">
+    <value>Free Download Manager suggests a folder from the link in automatic mode.</value>
+  </data>
+  <data name="FdmSettingsTrafficLimits" xml:space="preserve">
+    <value>Traffic limits</value>
+  </data>
+  <data name="FdmSettingsTrafficMode" xml:space="preserve">
+    <value>Limit mode</value>
+  </data>
+  <data name="FdmSettingsTrafficModeDescription" xml:space="preserve">
+    <value>Choose the active limit mode and its limits. High has no speed limit.</value>
+  </data>
+  <data name="FdmSettingsTrafficModeHigh" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="FdmSettingsTrafficModeLow" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="FdmSettingsTrafficModeMedium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="FdmSettingsUpdates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="FdmSettingsUploadSpeedLimit" xml:space="preserve">
+    <value>Upload speed limit (KB/s)</value>
+  </data>
+  <data name="FdmSettingsUseServerTime" xml:space="preserve">
+    <value>Use server time for file creation</value>
+  </data>
+  <data name="FdmSettingsMaxAdditionalQueryDownloads" xml:space="preserve">
+    <value>Maximum number of additional querying info downloads</value>
+  </data>
+  <data name="FdmSettingsOptimizeWithAdditionalDownloads" xml:space="preserve">
+    <value>Enable additional downloads to optimize speed</value>
+  </data>
+  <data name="FdmSettingsPauseSlowDownloads" xml:space="preserve">
+    <value>Pause slow downloads and let others go first</value>
+  </data>
+  <data name="FdmSettingsSlowDownloadSpeed" xml:space="preserve">
+    <value>Slow download speed (KB/s)</value>
+  </data>
+  <data name="FdmSettingsSlowDownloadSpeedDescription" xml:space="preserve">
+    <value>Pause a download if its speed stays at or below this value for the set time.</value>
+  </data>
+  <data name="FdmSettingsSlowDownloadTime" xml:space="preserve">
+    <value>Slow download time</value>
+  </data>
+  <data name="FdmSettingsSlowDownloadTimeDescription" xml:space="preserve">
+    <value>Choose how long a download stays slow before it pauses.</value>
+  </data>
+  <data name="FdmSettingsSlowTime30Seconds" xml:space="preserve">
+    <value>30 seconds</value>
+  </data>
+  <data name="FdmSettingsSlowTime1Minute" xml:space="preserve">
+    <value>1 minute</value>
+  </data>
+  <data name="FdmSettingsSlowTime3Minutes" xml:space="preserve">
+    <value>3 minutes</value>
+  </data>
+  <data name="FdmSettingsSlowTime5Minutes" xml:space="preserve">
+    <value>5 minutes</value>
+  </data>
+  <data name="FdmSettingsSlowTime10Minutes" xml:space="preserve">
+    <value>10 minutes</value>
+  </data>
+  <data name="FdmOpenTab" xml:space="preserve">
+    <value>Open Free Download Manager tab</value>
+  </data>
+  <data name="FdmMagnetDialogTitle" xml:space="preserve">
+    <value>Choose where to save this magnet download</value>
+  </data>
+  <data name="FdmMagnetDialogDescription" xml:space="preserve">
+    <value>Free Download Manager has no fixed download folder. Select the folder to save this download in.</value>
+  </data>
+  <data name="FdmMagnetFolderLabel" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="FdmMagnetRememberFolder" xml:space="preserve">
+    <value>Always save downloads to this folder</value>
+  </data>
+  <data name="FdmMagnetUseFolder" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="FdmMagnetInvalidFolder" xml:space="preserve">
+    <value>Enter an existing folder.</value>
+  </data>
+  <data name="FdmMagnetFdmRunning" xml:space="preserve">
+    <value>Free Download Manager is running. It will restart to save in a different folder.</value>
+  </data>
+  <data name="FdmMagnetNotInstalledMessage" xml:space="preserve">
+    <value>Install Free Download Manager to open magnet links with Files Dev.</value>
+  </data>
+  <data name="FdmMagnetFolderSaveFailedTitle" xml:space="preserve">
+    <value>Could not set the download folder</value>
+  </data>
+  <data name="FdmMagnetFolderSaveFailedMessage" xml:space="preserve">
+    <value>Close Free Download Manager, then try again. If the problem continues, check that the Free Download Manager data folder is writable.</value>
+  </data>
+  <data name="FdmMagnetLaunchFailedTitle" xml:space="preserve">
+    <value>Could not add the magnet download</value>
+  </data>
+  <data name="FdmMagnetLaunchFailedMessage" xml:space="preserve">
+    <value>Free Download Manager did not accept the magnet link. Check that it is installed correctly, then try again.</value>
+  </data>
+  <data name="FdmTabStarting" xml:space="preserve">
+    <value>Starting Free Download Manager…</value>
+  </data>
+  <data name="FdmTabClosed" xml:space="preserve">
+    <value>Free Download Manager is closed.</value>
+  </data>
+  <data name="FdmTabNotInstalled" xml:space="preserve">
+    <value>Free Download Manager is not installed. Install it to use this tab.</value>
+  </data>
+  <data name="FdmTabStartFailed" xml:space="preserve">
+    <value>Could not start Free Download Manager. Check that it is installed correctly, then try again.</value>
+  </data>
+  <data name="FdmTabStartButton" xml:space="preserve">
+    <value>Start Free Download Manager</value>
+  </data>
+  <data name="FdmStatusSectionTitle" xml:space="preserve">
+    <value>Free Download Manager</value>
+  </data>
+  <data name="FdmStatusOpenTab" xml:space="preserve">
+    <value>Open tab</value>
+  </data>
+  <data name="FdmStatusDownloading" xml:space="preserve">
+    <value>Downloading {0}%</value>
+  </data>
+  <data name="FdmStatusDownloadingOf" xml:space="preserve">
+    <value>Downloading {0}% of {1}</value>
+  </data>
+  <data name="FdmStatusRequestingInfo" xml:space="preserve">
+    <value>Requesting torrent info…</value>
+  </data>
+  <data name="FdmStatusWaiting" xml:space="preserve">
+    <value>Waiting to start…</value>
+  </data>
+  <data name="FdmStatusQueued" xml:space="preserve">
+    <value>Queued</value>
+  </data>
+  <data name="FdmStatusPaused" xml:space="preserve">
+    <value>Paused</value>
+  </data>
+  <data name="FdmStatusCompleted" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="FdmStatusFailed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="FdmStatusMagnetDownload" xml:space="preserve">
+    <value>Magnet download</value>
+  </data>
+  <data name="FdmStatusUnknownFile" xml:space="preserve">
+    <value>Download</value>
+  </data>
 </root>

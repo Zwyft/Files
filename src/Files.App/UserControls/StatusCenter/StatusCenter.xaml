@@ -22,6 +22,7 @@
 	<Grid x:Name="RootGrid">
 		<Grid.RowDefinitions>
 			<RowDefinition Height="Auto" />
+			<RowDefinition Height="Auto" />
 			<RowDefinition Height="*" />
 		</Grid.RowDefinitions>
 
@@ -49,10 +50,86 @@
 
 		</Grid>
 
+		<!--  Free Download Manager Status  -->
+		<StackPanel
+			x:Name="FdmStatusPanel"
+			Grid.Row="1"
+			Padding="12,0,12,8"
+			Spacing="6"
+			Visibility="{x:Bind ViewModel.HasFdmItems, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}">
+			<Grid>
+				<TextBlock
+					VerticalAlignment="Center"
+					Style="{StaticResource App.Theme.BodyStrongTextBlockStyle}"
+					Text="{helpers:ResourceString Name=FdmStatusSectionTitle}" />
+				<Button
+					x:Name="OpenFreeDownloadManagerTabButton"
+					Padding="8,2"
+					HorizontalAlignment="Right"
+					Click="OpenFreeDownloadManagerTabButton_Click"
+					Content="{helpers:ResourceString Name=FdmStatusOpenTab}"
+					FontSize="12" />
+			</Grid>
+			<ScrollViewer
+				HorizontalScrollBarVisibility="Disabled"
+				MaxHeight="240"
+				VerticalScrollBarVisibility="Auto">
+			<ItemsControl ItemsSource="{x:Bind ViewModel.FdmDownloadItems, Mode=OneWay}">
+				<ItemsControl.ItemTemplate>
+					<DataTemplate x:DataType="statuscenter:FreeDownloadManagerStatusItem">
+						<Grid
+							Margin="0,2,0,2"
+							Padding="8"
+							AutomationProperties.Name="{x:Bind Title, Mode=OneWay}"
+							Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+							BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+							BorderThickness="1"
+							CornerRadius="{StaticResource OverlayCornerRadius}"
+							RowSpacing="6">
+							<Grid.RowDefinitions>
+								<RowDefinition Height="Auto" />
+								<RowDefinition Height="Auto" />
+							</Grid.RowDefinitions>
+							<Grid ColumnSpacing="8">
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="Auto" />
+									<ColumnDefinition Width="*" />
+								</Grid.ColumnDefinitions>
+								<FontIcon
+									VerticalAlignment="Center"
+									FontSize="16"
+									Glyph="&#xE896;" />
+								<StackPanel Grid.Column="1">
+									<TextBlock
+										MaxLines="1"
+										Style="{StaticResource App.Theme.BodyTextBlockStyle}"
+										Text="{x:Bind Title, Mode=OneWay}"
+										TextTrimming="CharacterEllipsis"
+										ToolTipService.ToolTip="{x:Bind Title, Mode=OneWay}" />
+									<TextBlock
+										MaxLines="1"
+										Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+										Style="{StaticResource App.Theme.CaptionTextBlockStyle}"
+										Text="{x:Bind StatusText, Mode=OneWay}"
+										TextTrimming="CharacterEllipsis" />
+								</StackPanel>
+							</Grid>
+							<ProgressBar
+								Grid.Row="1"
+								IsIndeterminate="{x:Bind IsIndeterminate, Mode=OneWay}"
+								Value="{x:Bind ProgressValue, Mode=OneWay}"
+								Visibility="{x:Bind ShowProgressBar, Converter={StaticResource BoolToVisibilityConverter}, Mode=OneWay}" />
+						</Grid>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+			</ScrollViewer>
+		</StackPanel>
+
 		<!--  Status Center Items  -->
 		<ListView
 			x:Name="StatusCenterItemsListView"
-			Grid.Row="1"
+			Grid.Row="2"
 			Padding="12,0,12,12"
 			VerticalAlignment="Stretch"
 			ItemsSource="{x:Bind ViewModel.StatusCenterItems, Mode=OneWay}"
@@ -360,6 +437,7 @@
 		<TextBlock
 			x:Name="NoItemsMessageTextBlock"
 			Grid.Row="1"
+			Grid.RowSpan="2"
 			HorizontalAlignment="Center"
 			VerticalAlignment="Center"
 			x:Load="{x:Bind ViewModel.HasAnyItem, Converter={StaticResource BoolNegationConverter}, Mode=OneWay}"

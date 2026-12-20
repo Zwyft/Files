@@ -63,7 +63,11 @@ namespace Files.App.ViewModels
 		public TabBarItem? SelectedTabItem
 		{
 			get => selectedTabItem;
-			set => SetProperty(ref selectedTabItem, value);
+			set
+			{
+				if (SetProperty(ref selectedTabItem, value))
+					OnPropertyChanged(nameof(ShowToolbar));
+			}
 		}
 
 		private bool shouldPreviewPaneBeActive;
@@ -121,7 +125,8 @@ namespace Files.App.ViewModels
 			AppearanceSettingsService.ShowToolbar &&
 			context.PageType is not ContentPageTypes.Home &&
 			context.PageType is not ContentPageTypes.ReleaseNotes &&
-			context.PageType is not ContentPageTypes.Settings;
+			context.PageType is not ContentPageTypes.Settings &&
+			SelectedTabItem?.NavigationParameter?.InitialPageType != typeof(Files.App.Views.FreeDownloadManagerTabPage);
 
 		private bool canShowPrompts;
 

@@ -125,6 +125,16 @@
 								Text="{x:Bind Commands.NewWindow.Label}"
 								ThemedIconStyle="{x:Bind Commands.NewWindow.ThemedIconStyle}" />
 
+							<!--  Open Free Download Manager tab  -->
+							<MenuFlyoutItem
+								x:Name="OpenFreeDownloadManagerTabMenuItem"
+								Click="OpenFreeDownloadManagerTab_Click"
+								Text="{helpers:ResourceString Name=FdmOpenTab}">
+								<MenuFlyoutItem.Icon>
+									<FontIcon Glyph="&#xE896;" />
+								</MenuFlyoutItem.Icon>
+							</MenuFlyoutItem>
+
 							<!--  Enter Compact Overlay  -->
 							<uc:MenuFlyoutItemWithThemedIcon
 								x:Name="EnterCompactOverlayTabActionButton"
@@ -229,6 +239,7 @@
 				<Grid>
 					<Grid.ColumnDefinitions>
 						<ColumnDefinition Width="Auto" />
+						<ColumnDefinition Width="Auto" />
 						<ColumnDefinition Width="*" />
 						<ColumnDefinition x:Name="RightPaddingColumn" Width="0" />
 					</Grid.ColumnDefinitions>
@@ -256,10 +267,30 @@
 						</Button.Content>
 					</Button>
 
+					<!--  Open Free Download Manager tab button  -->
+					<Button
+						x:Name="TabBarOpenFdmTabButton"
+						Grid.Column="1"
+						Width="30"
+						Height="30"
+						Padding="8"
+						HorizontalAlignment="Left"
+						VerticalAlignment="Center"
+						AutomationProperties.Name="{helpers:ResourceString Name=FdmOpenTab}"
+						Background="Transparent"
+						BorderThickness="0"
+						Click="OpenFreeDownloadManagerTab_Click"
+						ToolTipService.Placement="Bottom"
+						ToolTipService.ToolTip="{helpers:ResourceString Name=FdmOpenTab}">
+						<Button.Content>
+							<FontIcon FontSize="12" Glyph="&#xE896;" />
+						</Button.Content>
+					</Button>
+
 					<!--  Left Side Drag Area  -->
 					<Rectangle
 						x:Name="DragAreaRectangle"
-						Grid.Column="1"
+						Grid.Column="2"
 						Grid.ColumnSpan="2"
 						HorizontalAlignment="Stretch"
 						VerticalAlignment="Stretch"

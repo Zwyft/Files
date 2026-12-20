@@ -512,6 +512,23 @@ namespace Files.App.Helpers
 				);
 		}
 
+		public static async Task ShowFor_FreeDownloadManagerErrorAsync()
+		{
+			var dialog = new DynamicDialog(new DynamicDialogViewModel()
+			{
+				TitleText = Strings.FreeDownloadManagerLaunchFailedTitle.GetLocalizedResource(),
+				SubtitleText = Strings.FreeDownloadManagerLaunchFailedMessage.GetLocalizedResource(),
+				PrimaryButtonText = Strings.DownloadFreeDownloadManager.GetLocalizedResource(),
+				SecondaryButtonText = Strings.Close.GetLocalizedResource(),
+				DynamicButtons = DynamicDialogButtons.Primary | DynamicDialogButtons.Secondary,
+			});
+
+			await dialog.TryShowAsync();
+
+			if (dialog.DynamicResult is DynamicDialogResult.Primary)
+				await Launcher.LaunchUriAsync(new Uri(FreeDownloadManagerHelper.DownloadPageUrl));
+		}
+
 		public static async Task ShowFor_CannotCloneRepo(string exception)
 		{
 			var dialog = new DynamicDialog(new DynamicDialogViewModel()

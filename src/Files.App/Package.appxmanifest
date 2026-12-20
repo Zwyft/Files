@@ -131,6 +131,10 @@
                     <uap:Protocol ReturnResults="none" Name="files-dev" />
                 </uap:Extension>
 
+                <uap:Extension Category="windows.protocol">
+                    <uap:Protocol ReturnResults="none" Name="magnet" />
+                </uap:Extension>
+
                 <uap5:Extension Category="windows.appExecutionAlias">
                     <uap5:AppExecutionAlias>
                         <!--  This value changes based on the build branch by CI (files-stable, files-preview, files-dev).  -->

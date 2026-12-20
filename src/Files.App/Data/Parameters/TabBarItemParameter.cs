@@ -48,6 +48,7 @@ namespace Files.App.Data.Parameters
 				var name when name == typeof(ShellPanesPage).FullName => typeof(ShellPanesPage),
 				var name when name == typeof(ModernShellPage).FullName => typeof(ModernShellPage),
 				var name when name == typeof(ColumnShellPage).FullName => typeof(ColumnShellPage),
+				var name when name == typeof(Files.App.Views.FreeDownloadManagerTabPage).FullName => typeof(Files.App.Views.FreeDownloadManagerTabPage),
 				_ => typeof(ShellPanesPage),
 			};
 

@@ -16,6 +16,8 @@ namespace Files.App.Helpers
 {
 	public static class NavigationHelpers
 	{
+		public const string FreeDownloadManagerTabMarker = "FreeDownloadManagerTab";
+
 		private static readonly IGeneralSettingsService GeneralSettingsService = Ioc.Default.GetRequiredService<IGeneralSettingsService>();
 
 		private static readonly IWindowsRecentItemsService WindowsRecentItemsService = Ioc.Default.GetRequiredService<IWindowsRecentItemsService>();
@@ -48,6 +50,25 @@ namespace Files.App.Helpers
 		public static Task AddNewTabAsync()
 		{
 			return AddNewTabByPathAsync(typeof(ShellPanesPage), "Home", true);
+		}
+
+		public static Task OpenFreeDownloadManagerTabAsync()
+		{
+			for (var i = 0; i < MainPageViewModel.AppInstances.Count; i++)
+			{
+				if (MainPageViewModel.AppInstances[i].NavigationParameter?.InitialPageType != typeof(Files.App.Views.FreeDownloadManagerTabPage))
+					continue;
+
+				App.AppModel.TabStripSelectedIndex = i;
+				Win32Helper.BringToForegroundEx(new(MainWindow.Instance.WindowHandle));
+				return Task.CompletedTask;
+			}
+
+			// Only one FDM tab can host the FDM window. Focus the window that has it instead of adding a second tab.
+			if (Files.App.Views.FreeDownloadManagerTabPage.TryFocusExistingTabWindow())
+				return Task.CompletedTask;
+
+			return AddNewTabByParamAsync(typeof(Files.App.Views.FreeDownloadManagerTabPage), FreeDownloadManagerTabMarker, switchToNewTab: true);
 		}
 
 		public static async Task AddNewTabByPathAsync(Type type, string? path, bool switchToNewTab, int atIndex = -1)
@@ -89,6 +110,12 @@ namespace Files.App.Helpers
 
 		public static async Task AddNewTabByParamAsync(Type type, object? tabViewItemArgs, int atIndex = -1, bool switchToNewTab = true)
 		{
+			// Reopening or restoring an FDM tab must not create a second tab when another window has the FDM window.
+			if (type == typeof(Files.App.Views.FreeDownloadManagerTabPage) &&
+				MainPageViewModel.AppInstances.Count > 0 &&
+				Files.App.Views.FreeDownloadManagerTabPage.TryFocusExistingTabWindow())
+				return;
+
 			var tabItem = new Files.App.UserControls.TabBar.TabBarItem()
 			{
 				Header = GetInitialTabHeader(tabViewItemArgs),
@@ -135,6 +162,7 @@ namespace Files.App.Helpers
 				null or "" or "Home" => Strings.Home.GetLocalizedResource(),
 				"Settings" => Strings.Settings.GetLocalizedResource(),
 				"ReleaseNotes" => Strings.ReleaseNotes.GetLocalizedResource(),
+				FreeDownloadManagerTabMarker => Strings.FreeDownloadManager.GetLocalizedResource(),
 				string path => ShellHelpers.GetShellNameFromPath(Path.GetFileName(path.TrimEnd('\\', '/')) is { Length: > 0 } name ? name : path),
 				_ => string.Empty,
 			};
@@ -151,6 +179,7 @@ namespace Files.App.Helpers
 				{
 					null or "" or "Home" => "\uE80F",
 					"Settings" => "\uE713",
+					FreeDownloadManagerTabMarker => "\uE896",
 					_ => "\uE8B7",
 				},
 			};
@@ -158,6 +187,13 @@ namespace Files.App.Helpers
 
 		private static async Task UpdateTabInfoAsync(TabBarItem tabItem, object? navigationArg)
 		{
+			if (navigationArg is string fdmMarker && fdmMarker == FreeDownloadManagerTabMarker)
+			{
+				tabItem.AllowStorageItemDrop = false;
+				tabItem.ToolTipText = GetInitialTabHeader(fdmMarker);
+				return;
+			}
+
 			tabItem.AllowStorageItemDrop = true;
 
 			(string? Header, IconSource? Icon, string? ToolTip) result = default;
@@ -299,6 +335,12 @@ namespace Files.App.Helpers
 		[DynamicWindowsRuntimeCast(typeof(ImageIconSource))]
 		public static async Task<(string? tabLocationHeader, IconSource tabIcon, string toolTipText)> GetSelectedTabInfoAsync(string currentPath)
 		{
+			if (currentPath == FreeDownloadManagerTabMarker)
+			{
+				var header = Strings.FreeDownloadManager.GetLocalizedResource();
+				return (header, new FontIconSource { Glyph = "\uE896" }, header);
+			}
+
 			string? tabLocationHeader;
 			IconSource iconSource = new ImageIconSource();
 			string toolTipText = currentPath;
